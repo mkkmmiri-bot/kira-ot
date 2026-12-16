@@ -35,6 +35,8 @@ button,.btn{font:600 14px var(--body);border-radius:8px;padding:11px 14px;border
 .cmp .sum td{font-weight:600}
 details .set button{grid-column:1/-1}
 details .rec{display:flex}
+.dock{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.dock #smsg{font-size:13px}.dock #smsg:empty{display:none}
 .o{color:var(--ot)}.e{color:var(--eto)}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 summary{cursor:pointer;font-weight:600}
@@ -77,10 +79,9 @@ textarea{width:100%;box-sizing:border-box;height:140px}
 <div id="recs"></div>
 <p class="foot">Kalau satu tarikh ada rekod OVT kau, rekod tu ganti kiraan OVT dari punch untuk hari tu. Sama juga untuk ETO, jadi tak kira dua kali.</p>
 </section>
-<section class="box"><h2>Banding rekod aku dengan PDF</h2><div id="cmp"></div></section>
+<details><summary>Banding rekod aku dengan PDF</summary><div id="cmp" style="margin-top:10px"></div></details>
 <div class="row">
 <label class="btn primary" style="flex-direction:row;font-size:14px;color:var(--on)">Upload PDF attendance<input id="file" type="file" accept="application/pdf,.pdf" hidden></label>
-<button id="stamp">Download PDF dengan rekod</button>
 <button id="copy">Salin untuk Excel</button>
 </div>
 <div id="msg" role="status"></div>
@@ -129,6 +130,7 @@ textarea{width:100%;box-sizing:border-box;height:140px}
 <div id="bmsg" role="status"></div>
 <p class="foot">Backup simpan rekod, waktu khas, cuti tambahan dan setting Cara kira dalam satu fail. Simpan fail tu dalam Drive. Kalau tukar phone, tekan Restore dan pilih fail tu.</p>
 </section>
+<div class="dock"><div id="smsg" role="status"></div><button class="primary" id="stamp">Download PDF dengan rekod</button></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -283,7 +285,7 @@ async function buildPdf(){const {PDFDocument,StandardFonts,rgb}=PDFLib;
   if(d.row&&d.row.edited)line(`      Masa dipinda dalam webpage. Asal: ${d.row.orig}`,8)}
  y-=6;line(`Jumlah OVT: ${O} min (${fmt(O)})`,11);line(`Jumlah ETO: ${E} min (${fmt(E)})`,11);line(`Baki: ${O-E} min (${net(O-E)})`,11);
  return doc.save()}
-$("stamp").onclick=async()=>{const msg=$("msg");
+$("stamp").onclick=async()=>{const msg=$("smsg");
  if(!pdfBytes){msg.textContent="Upload PDF attendance bulan tu dulu, lepas tu tekan Download.";return}
  if(!emps[cur].some(r=>r.date.startsWith($("month").value))){msg.textContent="Bulan yang dipilih tak sama dengan bulan dalam PDF. Tukar Bulan dulu.";return}
  try{msg.textContent="Menyediakan PDF...";const out=await buildPdf();
