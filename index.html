@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Kira OT dan ETO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* layout: kad punch — dua jumlah besar di atas, satu baris sehari di bawah */
+:root{--bg:#f1f4f8;--card:#fff;--fg:#14213a;--mut:#58667f;--line:#dae1ec;--acc:#1247b8;--on:#fff;--ot:#08734f;--eto:#a33b12;--warn:#fff1c2;--warnfg:#614b00;
+--body:Inter,system-ui,sans-serif;--head:'Space Grotesk',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c121e;--card:#162033;--fg:#e8eef9;--mut:#9fadc6;--line:#2c3a54;--acc:#6f9dff;--on:#07101f;--ot:#4fd1a2;--eto:#ff9a73;--warn:#463a08;--warnfg:#ffe489;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c121e;--card:#162033;--fg:#e8eef9;--mut:#9fadc6;--line:#2c3a54;--acc:#6f9dff;--on:#07101f;--ot:#4fd1a2;--eto:#ff9a73;--warn:#463a08;--warnfg:#ffe489;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+main{max-width:680px;margin:auto;display:flex;flex-direction:column;gap:16px}
+h1{font:700 26px/1.15 var(--head);margin:0}
+.sub{color:var(--mut);margin:4px 0 0}
+button,.btn{font:600 14px var(--body);border-radius:8px;padding:11px 14px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.primary{background:var(--acc);color:var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tot div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.tot b{display:block;font:700 25px var(--head);font-variant-numeric:tabular-nums}
+.tot small{color:var(--mut)}
+.tot .net{grid-column:1/-1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.box h2{font:700 17px var(--head);margin:0}
+.box .set{margin:0}.box form button{grid-column:1/-1}
+#recs{display:flex;flex-direction:column}
+.rec{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.rec span{min-width:0;overflow-wrap:anywhere}.rec button{padding:6px 10px}
+.tw{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.cmp th,.cmp td{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+.cmp th{color:var(--mut);font-weight:500}
+.cmp .bad td:last-child{background:var(--warn);color:var(--warnfg)}
+.cmp .sum td{font-weight:600}
+details .set button{grid-column:1/-1}
+details .rec{display:flex}
+.o{color:var(--ot)}.e{color:var(--eto)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+summary{cursor:pointer;font-weight:600}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);min-width:0}
+input,select{font:16px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px;min-width:0;width:100%;box-sizing:border-box}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#days{display:flex;flex-direction:column;gap:8px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.top strong{font-family:var(--head)}
+.top span{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f label:first-child{grid-column:1/-1}
+.rem,.foot{font-size:12px;color:var(--mut)}
+.flag{font-size:13px;background:var(--warn);color:var(--warnfg);border-radius:7px;padding:7px 9px}
+#msg{font-weight:500}
+textarea{width:100%;box-sizing:border-box;height:140px}
+</style>
+</head><body>
+<main>
+<header><h1>Kira OT dan ETO</h1><p class="sub" id="src"></p></header>
+<label>Bulan<input type="month" id="month"></label>
+<div class="tot">
+<div><small>Overtime (OVT)</small><b class="o" id="tot-ot"></b></div>
+<div><small>ETO (lewat + balik awal)</small><b class="e" id="tot-eto"></b></div>
+<div class="net"><small>Baki OVT selepas tolak ETO</small><b id="tot-net"></b></div>
+</div>
+<section class="box"><h2>Rekod OVT / ETO / Catatan</h2>
+<form id="form" class="set">
+<label>Jenis<select id="r-kind"><option>OVT</option><option>ETO</option><option>Catatan</option></select></label>
+<label>Tarikh<input type="date" id="r-date" required></label>
+<label>Masa in<input type="time" id="r-start" required></label>
+<label>Masa out<input type="time" id="r-end" required></label>
+<label>Gandaan (OVT saja)<select id="r-mult"><option value="1">x1</option><option value="2">x2</option></select></label>
+<label><span id="r-note-l">Catatan (pilihan)</span><input id="r-note" maxlength="60"></label>
+<button class="primary" id="r-add">Simpan rekod</button>
+</form>
+<div id="rmsg" role="status"></div>
+<div id="recs"></div>
+<p class="foot">Kalau satu tarikh ada rekod OVT kau, rekod tu ganti kiraan OVT dari punch untuk hari tu. Sama juga untuk ETO, jadi tak kira dua kali.</p>
+</section>
+<section class="box"><h2>Banding rekod aku dengan PDF</h2><div id="cmp"></div></section>
+<div class="row">
+<label class="btn primary" style="flex-direction:row;font-size:14px;color:var(--on)">Upload PDF attendance<input id="file" type="file" accept="application/pdf,.pdf" hidden></label>
+<button id="stamp">Download PDF dengan rekod</button>
+<button id="copy">Salin untuk Excel</button>
+</div>
+<div id="msg" role="status"></div>
+<textarea id="fallback" hidden></textarea>
+<label id="empwrap" hidden>Staff<select id="emp"></select></label>
+<details><summary>Cara kira (semak dan ubah ikut waktu kerja kau)</summary>
+<div class="set">
+<label>Masuk kerja<input type="time" id="s-in" value="08:00"></label>
+<label>Balik kerja<input type="time" id="s-out" value="17:00"></label>
+<label>OVT dikira kalau keluar lepas<input type="time" id="s-ot" value="17:30"></label>
+<label>Gandaan hujung minggu<input type="number" id="s-we" value="1" step="0.5" min="0"></label>
+<label>Perjalanan cuti umum (min, pergi + balik)<input type="number" id="s-travel" value="30" step="5" min="0"></label>
+<label>Gandaan cuti umum<input type="number" id="s-ph" value="2" step="0.5" min="0"></label>
+</div>
+<p class="foot">Hari kerja: kalau punch keluar lepas masa tu, OVT dikira penuh dari masa balik kerja. Contoh keluar 17:46 = 46 min, keluar 17:15 = 0. Cuti umum: (punch keluar − punch masuk + perjalanan) × gandaan. Hujung minggu: (punch keluar − punch masuk) × gandaan. Tiada tolakan masa rehat. ETO dikira pada hari kerja saja. Baki = jumlah OVT − jumlah ETO.</p>
+</details>
+<details><summary>Waktu kerja khas (contoh bulan puasa)</summary>
+<form id="wform" class="set">
+<label>Dari tarikh<input type="date" id="w-from" required></label>
+<label>Hingga tarikh<input type="date" id="w-to" required></label>
+<label>Masuk kerja<input type="time" id="w-in" required></label>
+<label>Balik kerja<input type="time" id="w-out" required></label>
+<label>OVT dikira kalau keluar lepas<input type="time" id="w-ot" required></label>
+<label>Nama<input id="w-note" maxlength="40" placeholder="cth: Puasa, balik awal"></label>
+<button class="primary">Simpan waktu khas</button>
+</form>
+<div id="wmsg" role="status"></div><div id="wlist"></div>
+<p class="foot">Waktu ni dipakai untuk tarikh dalam julat tu saja. Lepas tarikh tamat, kiraan balik ke waktu biasa.</p>
+</details>
+<details><summary>Tambah cuti umum (2028, atau cuti mengejut)</summary>
+<form id="hform" class="set">
+<label>Tarikh<input type="date" id="h-date" required></label>
+<label>Nama cuti<input id="h-note" maxlength="40" required placeholder="cth: Hari Gawai"></label>
+<button class="primary">Simpan cuti</button>
+</form>
+<div id="hmsg" role="status"></div><div id="hlist"></div>
+<p class="foot">Tak payah upload almanak. Masukkan tarikh dari almanak Sarawak tahun tu, sekali je setahun.</p>
+</details>
+<label style="flex-direction:row;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="all" style="width:auto">Tunjuk semua hari</label>
+<div id="days"></div>
+<p class="foot">Cuti umum Sarawak 2026 dan 2027 dikesan automatik. Tarikh ikut anak bulan atau cuti tambahan boleh berubah; kalau berubah, tukar Jenis hari pada tarikh tu. Untuk tahun lain, guna Tambah cuti umum.</p>
+<p class="foot">PDF dibaca dalam phone/browser kau je, tak diupload ke mana-mana. Rekod disimpan dalam browser ni je. Buat Backup setiap bulan. PDF yang didownload kekalkan data asal, kiraan ditambah dengan tulisan biru dan satu page ringkasan. Page ni tak ubah apa-apa dalam EcoTimePrint. Semak dulu sebelum claim.</p>
+<section class="box"><h2>Backup / Restore</h2>
+<div class="row"><button type="button" id="backup">Backup rekod</button>
+<label class="btn">Restore dari backup<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+<div id="bmsg" role="status"></div>
+<p class="foot">Backup simpan rekod, waktu khas, cuti tambahan dan setting Cara kira dalam satu fail. Simpan fail tu dalam Drive. Kalau tukar phone, tekan Restore dan pilih fail tu.</p>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const HOL={},H=(y,t)=>t.split(";").forEach(x=>{const [d,n]=x.split("=");HOL[y+"-"+d]=n});
+H(2026,"01-01=Tahun Baru;02-17=Tahun Baru Cina;02-18=Tahun Baru Cina (hari ke-2);03-20=Cuti tambahan Hari Raya;03-21=Hari Raya Aidilfitri;03-22=Hari Raya Aidilfitri (hari ke-2);03-23=Cuti ganti Hari Raya;04-03=Good Friday;05-01=Hari Pekerja;05-27=Hari Raya Haji;05-31=Hari Wesak;06-01=Hari Gawai / Keputeraan Agong;06-02=Hari Gawai (hari ke-2);06-03=Cuti ganti Wesak;06-04=Cuti ganti Gawai;06-17=Awal Muharram;07-22=Hari Sarawak;08-25=Maulidur Rasul;08-31=Hari Kebangsaan;09-16=Hari Malaysia;10-10=Hari Jadi TYT Sarawak;12-25=Krismas");
+H(2027,"01-01=Tahun Baru;02-06=Tahun Baru Cina;02-07=Tahun Baru Cina (hari ke-2);02-08=Cuti ganti Tahun Baru Cina;03-10=Hari Raya Aidilfitri;03-11=Hari Raya Aidilfitri (hari ke-2);03-26=Good Friday;05-01=Hari Pekerja;05-17=Hari Raya Haji;05-20=Hari Wesak;06-01=Hari Gawai;06-02=Hari Gawai (hari ke-2);06-06=Awal Muharram;06-07=Keputeraan Agong;06-08=Cuti ganti Awal Muharram (belum sah);07-22=Hari Sarawak;08-15=Maulidur Rasul;08-16=Cuti ganti Maulidur Rasul;08-31=Hari Kebangsaan;09-16=Hari Malaysia;10-09=Hari Jadi TYT Sarawak;12-25=Krismas");
+let recs=[];
+const holName=d=>recs.find(x=>x.kind=="Cuti"&&x.date==d)?.note||HOL[d];
+const hours=d=>recs.filter(x=>x.kind=="Waktu"&&x.date<=d&&d<=x.to).pop()||{in:$("s-in").value,out:$("s-out").value,ot:$("s-ot").value};
+const isRec=x=>["OVT","ETO","Catatan"].includes(x.kind);
+const kind=(d,r)=>holName(d)||/PUBLIC\s*HOLIDAY|CUTI UMUM/i.test(r)?"ph":([0,6].includes(new Date(d+"T12:00:00").getDay())?"we":"wd");
+let emps={"-":[]},cur="-",source="Simpan rekod OVT/ETO kau sepanjang bulan. Hujung bulan, upload PDF attendance kau untuk kira dan banding.";
+try{const v=JSON.parse(localStorage.getItem("otdata"));if(v&&v.emps[v.cur]){emps=v.emps;cur=v.cur;source=v.source}}catch{}
+for(const k in emps)for(const r of emps[k])if(!r.manualType)r.type=kind(r.date,r.rem);
+try{const s=JSON.parse(localStorage.getItem("otset"));for(const k in s)if($(k))$(k).value=s[k]}catch{}
+function save(){try{localStorage.setItem("otnames",JSON.stringify(names));localStorage.setItem("otdata",JSON.stringify({emps,cur,source}));const s={};document.querySelectorAll(".set input").forEach(e=>s[e.id]=e.value);localStorage.setItem("otset",JSON.stringify(s))}catch{}}
+const m=t=>t?+t.slice(0,2)*60+ +t.slice(3):null;
+const fmt=n=>n<60?n+" min":Math.floor(n/60)+" j "+(n%60)+" min";
+function calc(r){const a=m(r.in),b=m(r.out),W=hours(r.date);let ot=0,eto=0,flags=[];
+ if(a===null&&b===null)return{ot,eto,flags};
+ if(a===null||b===null)flags.push("Punch tak lengkap. Isi masa yang tertinggal.");
+ else if(b<a)return{ot,eto,flags:["Masa keluar lebih awal dari masa masuk. Semak punch."]};
+ if(r.type=="wd"){if(a!==null)eto+=Math.max(0,a-m(W.in));if(b!==null){eto+=Math.max(0,m(W.out)-b);ot=b>m(W.ot)?Math.max(0,b-Math.max(m(W.out),a??0)):0}}
+ else if(a!==null&&b!==null)ot=Math.round((b-a+(r.type=="ph"?+$("s-travel").value||0:0))*(+$(r.type=="we"?"s-we":"s-ph").value||0));
+ let t=r.rem.match(/OVT[^()]*\((\d+)\s*MIN/i)||r.rem.match(/OVT\s*(\d+)\s*MIN/i);
+ if(t&&+t[1]!=ot)flags.push(`Remark kau tulis OVT ${t[1]} min, kiraan ni ${ot} min.`);
+ t=r.rem.match(/ETO\s*(\d+)\s*MIN/i);
+ if(t&&+t[1]!=eto)flags.push(`Remark kau tulis ETO ${t[1]} min, kiraan ni ${eto} min.`);
+ return{ot,eto,flags}}
+const D=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
+function render(){for(const k in emps)for(const r of emps[k])if(!r.manualType)r.type=kind(r.date,r.rem);
+ const rows=emps[cur],box=$("days");box.textContent="";
+ rows.forEach((r,i)=>{if(!r.date.startsWith($("month").value))return;const c=calc(r);const nid="hari-"+r.date,had=recs.find(x=>x.id==nid);
+  if(!$("all").checked&&!r.in&&!r.out&&!r.rem&&!had)return;
+  const e=document.createElement("div");e.className="day";
+  e.innerHTML=`<div class="top"><strong></strong><span></span></div><div class="f"><label>Jenis hari<select id="t${i}" data-k="type"><option value="wd">Hari kerja</option><option value="we">Hujung minggu</option><option value="ph">Cuti umum</option></select></label><label>Masuk<input type="time" id="i${i}" data-k="in"></label><label>Keluar<input type="time" id="o${i}" data-k="out"></label></div><div class="rem"></div>`;
+  const [y,mo,d]=r.date.split("-");e.querySelector("strong").textContent=`${d}/${mo} ${D[new Date(r.date+"T12:00:00").getDay()]}`;
+  const sp=e.querySelector("span");
+  if(c.ot){const x=document.createElement("b");x.className="o";x.textContent="OVT "+fmt(c.ot);sp.append(x," ")}
+  if(c.eto){const x=document.createElement("b");x.className="e";x.textContent="ETO "+fmt(c.eto);sp.append(x)}
+  e.querySelector(".rem").textContent=[holName(r.date)?"Cuti umum: "+holName(r.date):"",r.rem?"Remark: "+r.rem:""].filter(Boolean).join(" · ");
+  c.flags.forEach(f=>{const x=document.createElement("div");x.className="flag";x.textContent=f;e.append(x)});
+  e.querySelectorAll("[data-k]").forEach(n=>{n.value=r[n.dataset.k];n.onchange=()=>{r[n.dataset.k]=n.value;if(n.dataset.k=="type")r.manualType=true;else r.edited=true;save();render()}});
+  {const L=document.createElement("label"),inp=document.createElement("input"),b=document.createElement("button"),st=document.createElement("div");
+   L.textContent="Catatan untuk hari ni";inp.id="n"+i;inp.maxLength=60;inp.placeholder=(!r.in||!r.out)?"cth: Lupa punch out, balik 5.02pm":"Tulis catatan (pilihan)";inp.value=had?had.note:"";L.append(inp);
+   b.type="button";b.textContent="Simpan catatan";st.className="rem";st.setAttribute("role","status");
+   b.onclick=async()=>{const v=inp.value.trim();
+    if(!v){if(had)await removeRec(nid);else st.textContent="Tulis catatan tu dulu.";return}
+    const x={id:nid,kind:"Catatan",date:r.date,note:v};
+    if(had){if(col){try{await col.doc(nid).set(x)}catch{st.textContent="Tak dapat simpan. Cuba lagi.";return}}
+     recs=recs.map(y=>y.id==nid?x:y);cacheRecs();render()}
+    else if(!await addRec(x))st.textContent="Tak dapat simpan. Cuba lagi."};
+   e.append(L,b,st);if(had){st.textContent="Dah disimpan. Akan keluar dalam PDF."}}
+  box.append(e)});
+ const all=month_days(),O=all.reduce((s,c)=>s+c.ot,0),E=all.reduce((s,c)=>s+c.eto,0);
+ $("tot-ot").textContent=fmt(O);$("tot-eto").textContent=fmt(E);$("tot-net").textContent=net(O-E);renderRecs();
+ $("src").textContent=source;
+ const k=Object.keys(emps);$("empwrap").hidden=k.length<2;$("emp").textContent="";k.forEach(x=>$("emp").add(new Option("ID "+x+(names[x]?" - "+names[x]:""),x,false,x==cur)))}
+let col=null,pdfBytes=null,pos={},pdfName="attendance";
+const net=n=>(n<0?"−":"")+fmt(Math.abs(n));
+const recMin=x=>x.kind=="Catatan"?0:Math.round((m(x.end)-m(x.start))*(x.kind=="OVT"?x.mult:1));
+function month_days(){const mo=$("month").value,map={};
+ for(const r of emps[cur])if(r.date.startsWith(mo)){const c=calc(r);map[r.date]={date:r.date,ot:c.ot,eto:c.eto,row:r,notes:[]}}
+ const seen={};
+ for(const x of recs)if(isRec(x)&&x.date.startsWith(mo)){const d=map[x.date]??={date:x.date,ot:0,eto:0,notes:[]},f=x.kind=="OVT"?"ot":"eto",k=x.date+f;
+  if(x.kind=="Catatan"){d.notes.push(x.note);continue}
+  if(!seen[k]){seen[k]=1;d[f]=0}d[f]+=recMin(x);d.notes.push(`${x.kind} ${x.start}-${x.end}${x.kind=="OVT"&&x.mult>1?" x"+x.mult:""}${x.note?" "+x.note:""}`)}
+ return Object.values(map).sort((a,b)=>a.date<b.date?-1:1)}
+function renderCmp(){const box=$("cmp"),mo=$("month").value;box.textContent="";
+ const say=t=>{const p=document.createElement("p");p.className="foot";p.style.margin=0;p.textContent=t;box.append(p)};
+ const mine={};for(const x of recs)if(isRec(x)&&x.kind!="Catatan"&&x.date.startsWith(mo)){const k=x.date+"|"+x.kind;mine[k]=(mine[k]||0)+recMin(x)}
+ const rows=emps[cur].filter(r=>r.date.startsWith(mo)),pdf={};
+ for(const r of rows){const c=calc(r);if(c.ot)pdf[r.date+"|OVT"]=c.ot;if(c.eto)pdf[r.date+"|ETO"]=c.eto}
+ if(!rows.length)return say("Belum ada PDF untuk bulan ni. Simpan rekod macam biasa, hujung bulan upload PDF dan perbandingan keluar kat sini.");
+ const keys=[...new Set([...Object.keys(mine),...Object.keys(pdf)])].sort();
+ if(!keys.length)return say("Tiada OVT atau ETO bulan ni.");
+ const w=document.createElement("div");w.className="tw";const t=document.createElement("table");t.className="cmp";w.append(t);
+ const add=(cells,tag,cls)=>{const tr=t.insertRow();if(cls)tr.className=cls;for(const v of cells){const e=document.createElement(tag);e.textContent=v;tr.append(e)}};
+ add(["Tarikh","Rekod aku","PDF","Status"],"th");
+ const sum={OVT:[0,0],ETO:[0,0]};
+ for(const k of keys){const [d,j]=k.split("|"),a=mine[k],b=pdf[k];sum[j][0]+=a||0;sum[j][1]+=b||0;
+  const st=a===b?"Sama":a===undefined?"Aku tak rekod":b===undefined?"Takde dalam PDF":"Beza "+fmt(Math.abs(a-b));
+  add([`${d.slice(8)}/${d.slice(5,7)} ${j}`,a===undefined?"–":fmt(a),b===undefined?"–":fmt(b),st],"td",a===b?"":"bad")}
+ for(const j of ["OVT","ETO"])add(["Total "+j,fmt(sum[j][0]),fmt(sum[j][1]),sum[j][0]==sum[j][1]?"Sama":"Beza "+fmt(Math.abs(sum[j][0]-sum[j][1]))],"td","sum");
+ box.append(w);say("Kuning = semak. Untuk tarikh yang kau ada rekod, total kat atas dan PDF download guna rekod kau. Kalau nak guna masa dari PDF, padam rekod tarikh tu.")}
+function renderRecs(){renderCmp();const box=$("recs");box.textContent="";
+ renderExtra();
+ for(const x of recs.filter(x=>isRec(x)&&x.date.startsWith($("month").value)).sort((a,b)=>(a.date+a.start)<(b.date+b.start)?-1:1)){
+  const e=document.createElement("div");e.className="rec";const t=document.createElement("span"),b=document.createElement("button");
+  t.textContent=`${x.date.slice(8)}/${x.date.slice(5,7)}  ${x.kind}  `+(x.kind=="Catatan"?x.note:`${x.start}–${x.end}  = ${fmt(recMin(x))}${x.note?" · "+x.note:""}`);
+  b.type="button";b.textContent="Padam";b.onclick=()=>{if(b.textContent=="Padam"){b.textContent="Pasti?";return}removeRec(x.id)};e.append(t,b);box.append(e)}}
+function renderExtra(){const dm=d=>d.split("-").reverse().join("/");
+ for(const [id,k] of [["wlist","Waktu"],["hlist","Cuti"]]){const box=$(id);box.textContent="";
+  for(const x of recs.filter(x=>x.kind==k).sort((a,b)=>a.date<b.date?-1:1)){
+   const e=document.createElement("div");e.className="rec";const t=document.createElement("span"),b=document.createElement("button");
+   t.textContent=k=="Cuti"?`${dm(x.date)}  ${x.note}`:`${dm(x.date)} hingga ${dm(x.to)}  ${x.in}–${x.out}, OVT lepas ${x.ot}${x.note?" · "+x.note:""}`;
+   b.type="button";b.textContent="Padam";b.onclick=()=>{if(b.textContent=="Padam"){b.textContent="Pasti?";return}removeRec(x.id)};e.append(t,b);box.append(e)}}}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+$("wform").onsubmit=async e=>{e.preventDefault();
+ const x={id:newId(),kind:"Waktu",date:$("w-from").value,to:$("w-to").value,in:$("w-in").value,out:$("w-out").value,ot:$("w-ot").value,note:$("w-note").value.trim()};
+ if(x.to<x.date){$("wmsg").textContent="Tarikh hingga kena sama atau lepas tarikh dari.";return}
+ if(m(x.out)<=m(x.in)||m(x.ot)<m(x.out)){$("wmsg").textContent="Susunan masa kena: masuk, balik, lepas tu had OVT.";return}
+ $("wmsg").textContent=await addRec(x)?"Waktu khas disimpan.":"Tak dapat simpan. Check internet dan cuba lagi."};
+$("hform").onsubmit=async e=>{e.preventDefault();
+ const x={id:newId(),kind:"Cuti",date:$("h-date").value,note:$("h-note").value.trim()};
+ if(!x.note){$("hmsg").textContent="Tulis nama cuti tu.";return}
+ $("hmsg").textContent=await addRec(x)?"Cuti disimpan.":"Tak dapat simpan. Check internet dan cuba lagi."};
+function cacheRecs(){try{localStorage.setItem("otrecs",JSON.stringify(recs));return true}catch{return false}}
+function saveFile(data,type,name){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+$("backup").onclick=()=>{const set={};document.querySelectorAll("details .set input[id^='s-']").forEach(e=>set[e.id]=e.value);
+ saveFile(JSON.stringify({app:"kira-ot",recs,set},null,1),"application/json","backup-kira-ot-"+new Date().toLocaleDateString("en-CA")+".json");$("bmsg").textContent="Fail backup dah disediakan. Check folder Downloads."};
+const D_=v=>typeof v=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v),T_=v=>typeof v=="string"&&/^\d{2}:\d{2}$/.test(v);
+const valid=x=>x&&typeof x.id=="string"&&D_(x.date)&&(x.note===undefined||typeof x.note=="string")&&(["OVT","ETO"].includes(x.kind)?T_(x.start)&&T_(x.end)&&[1,2].includes(x.mult):x.kind=="Waktu"?D_(x.to)&&T_(x.in)&&T_(x.out)&&T_(x.ot):["Catatan","Cuti"].includes(x.kind)&&!!x.note);
+$("restore").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const v=JSON.parse(await f.text());if(v.app!="kira-ot"||!Array.isArray(v.recs))throw 0;
+  const before=recs.length;for(const x of v.recs)if(valid(x)&&!recs.some(y=>y.id==x.id))recs.push(x);
+  for(const k in v.set||{}){const el=$(k);if(k.startsWith("s-")&&el)el.value=v.set[k]}
+  if(!cacheRecs())throw 0;save();render();$("bmsg").textContent=`Siap, ${recs.length-before} rekod dimasukkan.`;
+ }catch{$("bmsg").textContent="Fail tu tak dapat direstore. Pastikan ia fail backup-kira-ot dan browser bukan mode private."}};
+try{recs=JSON.parse(localStorage.getItem("otrecs"))||[]}catch{}
+async function addRec(x){
+ if(col){try{await col.doc(x.id).set(x)}catch(e){$("rmsg").textContent="Tak dapat simpan. Check internet dan cuba lagi.";return false}}
+ recs.push(x);if(!cacheRecs()){recs.pop();$("rmsg").textContent="Tak dapat simpan. Browser ni block storage, cuba Chrome atau Safari biasa (bukan private).";return false}
+ render();return true}
+async function removeRec(id){
+ if(col){try{await col.doc(id).delete()}catch(e){$("rmsg").textContent="Tak dapat padam. Cuba lagi.";return}}
+ recs=recs.filter(y=>y.id!=id);cacheRecs();render()}
+$("form").onsubmit=async e=>{e.preventDefault();
+ const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),kind:$("r-kind").value,date:$("r-date").value,start:$("r-start").value,end:$("r-end").value,mult:+$("r-mult").value,note:$("r-note").value.trim()};
+ if(x.kind=="Catatan"){if(!x.note){$("rmsg").textContent="Tulis catatan tu dulu.";return}}
+ else if(m(x.end)<=m(x.start)){$("rmsg").textContent="Masa out kena lebih lewat dari masa in.";return}
+ $("month").value=x.date.slice(0,7);$("r-add").disabled=true;
+ if(await addRec(x)){$("rmsg").textContent=x.kind=="Catatan"?"Catatan disimpan.":`Disimpan: ${x.kind} ${fmt(recMin(x))}.`;$("r-note").value=""}
+ $("r-add").disabled=false};
+$("r-kind").onchange=()=>{const c=$("r-kind").value=="Catatan";
+ for(const id of ["r-start","r-end","r-mult"]){$(id).parentElement.hidden=c;if(id!="r-mult")$(id).required=!c}
+ $("r-note-l").textContent=c?"Catatan":"Catatan (pilihan)";$("r-note").placeholder=c?"cth: Lupa punch out, balik 5.02pm":""};
+async function buildPdf(){const {PDFDocument,StandardFonts,rgb}=PDFLib;
+ const doc=await PDFDocument.load(pdfBytes.slice(0)),f=await doc.embedFont(StandardFonts.Helvetica),B=rgb(.07,.28,.72);
+ const safe=t=>t.replace(/[^\x20-\x7e]/g,"?"),days=month_days(),pages=doc.getPages(),p0=pos[cur]||{};
+ for(const d of days){const q=p0[d.date];if(!q||(!d.ot&&!d.eto&&!d.notes.length))continue;
+  let t=[d.ot?`OVT ${d.ot} MIN`:"",d.eto?`ETO ${d.eto} MIN`:"",d.notes.length?"("+d.notes.join("; ")+")":""].filter(Boolean).join("  ");
+  t=safe(t);let z=7;while(z>4&&f.widthOfTextAtSize(t,z)>330)z-=.5;
+  pages[q.page].drawText(t,{x:410,y:q.y-8.3,size:z,font:f,color:B})}
+ let pg=doc.addPage([792,612]),y=560;
+ const line=(t,z=9)=>{if(y<40){pg=doc.addPage([792,612]);y=560}pg.drawText(safe(t).slice(0,150),{x:50,y,size:z,font:f,color:B});y-=z+7};
+ line("Ringkasan OVT dan ETO - "+$("month").value,14);line("Dikira oleh staff melalui webpage. Bukan output EcoTimePrint.",8);y-=6;
+ let O=0,E=0;for(const d of days){O+=d.ot;E+=d.eto;if(d.ot||d.eto||d.notes.length)line(`${d.date}   OVT ${d.ot} min   ETO ${d.eto} min   ${d.notes.join("; ")}`);
+  if(d.row&&d.row.edited)line(`      Masa dipinda dalam webpage. Asal: ${d.row.orig}`,8)}
+ y-=6;line(`Jumlah OVT: ${O} min (${fmt(O)})`,11);line(`Jumlah ETO: ${E} min (${fmt(E)})`,11);line(`Baki: ${O-E} min (${net(O-E)})`,11);
+ return doc.save()}
+$("stamp").onclick=async()=>{const msg=$("msg");
+ if(!pdfBytes){msg.textContent="Upload PDF attendance bulan tu dulu, lepas tu tekan Download.";return}
+ if(!emps[cur].some(r=>r.date.startsWith($("month").value))){msg.textContent="Bulan yang dipilih tak sama dengan bulan dalam PDF. Tukar Bulan dulu.";return}
+ try{msg.textContent="Menyediakan PDF...";const out=await buildPdf();
+  saveFile(out,"application/pdf",pdfName+"-OVT-ETO.pdf");msg.textContent="PDF dah disediakan. Check folder Downloads.";
+ }catch(e){msg.textContent=e.code=="declined"?"Download dibatalkan.":"PDF tak dapat disediakan ("+(e.message||e.code)+"). Cuba lagi."}};
+let names={};try{names=JSON.parse(localStorage.getItem("otnames"))||{}}catch{}
+function parse(lines,P){const out={};let last=null;
+ for(const L of lines){const l=L.text??L;let t=l.match(/Remark\s*:\s*(.+)$/i);if(t){if(last){last.rem=t[1].trim();last.type=kind(last.date,last.rem)}continue}
+  t=l.match(/^\s*(\d+)\s+.*?(\d{4}-\d{2}-\d{2})\s+.*?(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(.*)$/);if(!t)continue;
+  const p=t[3].split(/\d+:\d{2}\s+\d+:\d{2}\s+\d+:\d{2}\s+\d+\.\d{3}/)[0].match(/\b\d{2}:\d{2}\b/g)||[];
+  let a=p[0]||"",b=p.length>1?p[p.length-1]:"";if(p.length==1&&m(a)>=780){b=a;a=""}
+  last={date:t[2],in:a,out:b,rem:"",type:kind(t[2],""),orig:(a||"--")+" hingga "+(b||"--")};if(P)(P[t[1]]??={})[t[2]]={page:L.page,y:L.y};(out[t[1]]??=[]).push(last);names[t[1]]??=(l.match(/^\s*\d+\s+(.*?)\s*\d{4}-/)||[])[1]||""}
+ return out}
+async function read(f){$("msg").textContent="Membaca PDF...";
+ try{const raw=new Uint8Array(await f.arrayBuffer());
+  const doc=await pdfjsLib.getDocument({data:raw.slice(0)}).promise,lines=[];
+  for(let p=1;p<=doc.numPages;p++){const tc=await(await doc.getPage(p)).getTextContent();
+   const it=tc.items.filter(x=>x.str.trim()).sort((a,b)=>b.transform[5]-a.transform[5]);
+   let g=[],y=null;const flush=()=>{if(g.length)lines.push({text:g.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(" "),page:p-1,y:g[0].transform[5]});g=[]};
+   for(const x of it){if(y===null||Math.abs(x.transform[5]-y)>2.5){flush();y=x.transform[5]}g.push(x)}flush()}
+  const P={},r=parse(lines,P),k=Object.keys(r);
+  if(!k.length){$("msg").textContent="Tak jumpa rekod dalam PDF ni. Pastikan ia Attendance Sheet dari EcoTimePrint (bukan gambar atau scan).";return}
+  emps=r;cur=k[0];pos=P;pdfBytes=raw;pdfName=f.name.replace(/\.pdf$/i,"");$("month").value=r[cur][0].date.slice(0,7);source="Dari "+f.name;save();render();$("msg").textContent=k.length>1?"PDF ni ada lebih dari seorang staff. Pilih nama kau kat Staff. Lain kali export nama kau je, sebab PDF yang didownload akan ada page staff lain.":`Siap, ${r[cur].length} hari dibaca. Cuti umum Sarawak dikesan automatik.`;
+ }catch(e){$("msg").textContent="PDF tak dapat dibaca ("+e.message+"). Cuba export semula dari software."}}
+$("file").onchange=e=>{if(e.target.files[0])read(e.target.files[0]);e.target.value=""};
+$("emp").onchange=e=>{cur=e.target.value;save();render()};
+$("all").onchange=render;$("month").onchange=render;
+{const n=new Date();$("month").value=emps[cur][0]?.date.slice(0,7)||new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,7);$("r-date").value=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+document.querySelectorAll(".set input").forEach(e=>e.onchange=()=>{save();render()});
+$("copy").onclick=async()=>{const L={wd:"Hari kerja",we:"Hujung minggu",ph:"Cuti umum"};
+ const t=["Tarikh\tJenis\tMasuk\tKeluar\tOVT (min)\tETO (min)\tCatatan",...month_days().map(d=>{const r=d.row||{};return[d.date,L[r.type]||"",r.in||"",r.out||"",d.ot,d.eto,[r.rem,...d.notes].filter(Boolean).join("; ").replace(/[\t\n]/g," ").replace(/^[=+\-@]+/,"")].join("\t")})].join("\n");
+ try{await navigator.clipboard.writeText(t);$("msg").textContent="Dah salin. Buka Excel atau Google Sheets, tekan Paste."}
+ catch{const a=$("fallback");a.hidden=false;a.value=t;a.select();$("msg").textContent="Salin teks dalam kotak ni, lepas tu paste dalam Excel."}};
+render();
+</script>
+</body></html>
