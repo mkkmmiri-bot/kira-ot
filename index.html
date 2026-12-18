@@ -5,10 +5,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* layout: kad punch — dua jumlah besar di atas, satu baris sehari di bawah */
-:root{--bg:#f1f4f8;--card:#fff;--fg:#14213a;--mut:#58667f;--line:#dae1ec;--acc:#1247b8;--on:#fff;--ot:#08734f;--eto:#a33b12;--warn:#fff1c2;--warnfg:#614b00;
+:root{--bg:#f1f4f8;--card:#fff;--fg:#14213a;--mut:#58667f;--line:#dae1ec;--acc:#1247b8;--on:#fff;--ot:#08734f;--eto:#a33b12;--warn:#fff1c2;--warnfg:#614b00;--bad:#b3261e;--badon:#fff;
 --body:Inter,system-ui,sans-serif;--head:'Space Grotesk',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c121e;--card:#162033;--fg:#e8eef9;--mut:#9fadc6;--line:#2c3a54;--acc:#6f9dff;--on:#07101f;--ot:#4fd1a2;--eto:#ff9a73;--warn:#463a08;--warnfg:#ffe489;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c121e;--card:#162033;--fg:#e8eef9;--mut:#9fadc6;--line:#2c3a54;--acc:#6f9dff;--on:#07101f;--ot:#4fd1a2;--eto:#ff9a73;--warn:#463a08;--warnfg:#ffe489;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c121e;--card:#162033;--fg:#e8eef9;--mut:#9fadc6;--line:#2c3a54;--acc:#6f9dff;--on:#07101f;--ot:#4fd1a2;--eto:#ff9a73;--warn:#463a08;--warnfg:#ffe489;--bad:#f2766b;--badon:#2b0a07;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c121e;--card:#162033;--fg:#e8eef9;--mut:#9fadc6;--line:#2c3a54;--acc:#6f9dff;--on:#07101f;--ot:#4fd1a2;--eto:#ff9a73;--warn:#463a08;--warnfg:#ffe489;--bad:#f2766b;--badon:#2b0a07;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
 main{max-width:680px;margin:auto;display:flex;flex-direction:column;gap:16px}
 h1{font:700 26px/1.15 var(--head);margin:0}
@@ -49,8 +49,25 @@ details .rec{display:flex}
 .steps{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .rec .act{display:flex;gap:6px;flex:none}
 #daylist,#cmplist{display:flex;flex-direction:column;gap:8px}
-#fresh{align-self:flex-end;padding:7px 12px;font-size:13px;border-color:var(--line)}
-#dlmenu{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#fresh{padding:7px 12px;font-size:13px;border-color:var(--line);white-space:nowrap;flex:none}
+.fld{display:flex;flex-direction:column;gap:4px}.lbl{font-size:12px;color:var(--mut)}
+#bakibox{padding:0;background:var(--bg);border-radius:7px}
+#bakibox>#baki-sum{width:100%;text-align:left;border:0;background:none;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 11px;font:16px var(--body);font-weight:400;color:var(--fg);min-height:0}
+.scrim[hidden]{display:none}.dangerbtn{border-color:var(--bad);color:var(--bad)}.dlg label.chk{display:flex;flex-direction:row;gap:10px;align-items:center;font-size:15px;color:var(--fg)}.dlg label.chk input{flex:none;width:20px;height:20px;margin:0}
+#bakibox>#baki-sum::after{content:"";flex:none;width:12px;height:12px;margin-right:-4px;background:currentColor;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.pop{box-shadow:0 10px 30px rgba(10,20,40,.22);background:var(--card);border:1px solid var(--line);border-radius:12px;z-index:30}
+.scrim{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.dlg{width:100%;max-width:360px;border-radius:28px;padding:22px 20px 16px;display:flex;flex-direction:column;gap:10px;color:var(--fg);z-index:auto}
+.dlg b{font:700 18px var(--head)}.dlg p{margin:0;color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+.dlg-row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.dlg-row button{border-radius:999px;padding:10px 20px}
+.dlg-row .danger{background:var(--bad);border-color:var(--bad);color:var(--badon)}
+#bakibox{position:relative}
+.binner{max-height:88vh;overflow-y:auto}
+.binner .set{margin:0}
+#dlmenu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto;padding:12px}
 #dlmenu b{font-size:13px}
 #dlmenu button:disabled{border-color:var(--line);color:var(--mut);cursor:default}
 .o{color:var(--ot)}.e{color:var(--eto)}
@@ -74,12 +91,24 @@ textarea{width:100%;box-sizing:border-box;height:140px}
 </style>
 </head><body>
 <main>
-<header><h1>Kira OT dan ETO</h1><p class="sub" id="src"></p></header>
+<header><div class="hrow"><h1>Kira OT dan ETO</h1><button type="button" id="fresh">↻ Refresh</button></div><p class="sub" id="src"></p></header>
 <details id="howto"><summary>Cara guna (3 langkah)</summary>
 <ol class="steps"><li><b>Rekod</b> bila kau masuk lewat, balik awal atau buat OVT.</li><li><b>Upload PDF</b> attendance kau hujung bulan.</li><li><b>Download</b> PDF yang dah siap dengan rekod kau.</li></ol>
 </details>
 <div id="remind" class="flag" hidden>Dah lebih sebulan kau tak backup. <button type="button" id="remind-b">Backup sekarang</button></div>
-<button type="button" id="fresh">↻ Refresh paparan</button>
+<div class="fld"><span class="lbl">Baki lama (kalau ada)</span><div id="bakibox"><button type="button" id="baki-sum" aria-haspopup="dialog" aria-expanded="false">Tiada baki lama (tekan untuk isi)</button><div class="scrim" id="bscrim" hidden><div class="binner dlg pop" role="dialog" aria-modal="true" aria-labelledby="bt"><b id="bt">Baki lama</b>
+<form id="bform" class="set">
+<label>Baki lama kau<select id="b-sign"><option value="1">Lebih (ada OVT)</option><option value="-1">Hutang (lebih ETO)</option></select></label>
+<label>Setakat hujung bulan<input type="month" id="b-asof" required></label>
+<label>Jam<input type="number" id="b-h" min="0" max="999" step="1" value="0" required></label>
+<label>Minit<input type="number" id="b-m" min="0" max="59" step="1" value="0" required></label>
+<button class="primary">Simpan baki lama</button>
+<button type="button" id="b-del" hidden>Buang baki lama</button>
+</form>
+<div id="bamsg" role="status"></div>
+<p class="foot">Untuk OVT atau ETO dari sebelum kau guna page ni. Pilih bulan terakhir baki tu dikira. Bulan selepas tu dikira dari rekod dan PDF, dan dicampur dengan baki lama ni. Bulan yang sama atau sebelum tu tak dikira dua kali.</p>
+<div class="dlg-row"><button type="button" id="b-close">Tutup</button></div>
+</div></div></div></div>
 <label>Pilih bulan<select id="msel"></select></label>
 <input type="month" id="month" hidden>
 <div class="hero"><b id="tot-cum"></b><small id="tot-prev"></small>
@@ -111,6 +140,7 @@ textarea{width:100%;box-sizing:border-box;height:140px}
 </div></div>
 <div id="cmplist" hidden></div>
 <div id="cmphold" hidden><div id="cmp" style="margin-top:10px"></div></div>
+
 <details><summary>Sejarah OVT / ETO ikut bulan</summary>
 <div id="hist" style="margin-top:10px"></div>
 <label style="margin-top:10px">Mula kira baki dari bulan (kosong = semua bulan)<input type="month" id="s-from"></label>
@@ -156,11 +186,16 @@ textarea{width:100%;box-sizing:border-box;height:140px}
 <div id="bmsg" role="status"></div>
 <p class="foot">Backup simpan rekod, data PDF yang dah dibaca, waktu khas, cuti tambahan dan setting Cara kira dalam satu fail. Simpan fail tu dalam Drive. Kalau tukar phone, tekan Restore dan pilih fail tu.</p>
 </details>
+<details><summary>Reset semua data</summary>
+<p class="foot" style="margin-top:10px">Padam semua rekod, data PDF, baki lama dan setting kau dari page ni. Tak boleh dikembalikan, jadi backup dulu kalau perlu.</p>
+<div class="row"><button type="button" id="reset-all" class="dangerbtn">Reset semua data</button></div>
+<div id="rsmsg" role="status"></div>
+</details>
 <div><button id="copy" type="button">Salin untuk Excel</button></div>
 <textarea id="fallback" hidden></textarea>
 <p class="foot">Kalau satu tarikh ada rekod OVT atau ETO kau, rekod tu ganti kiraan dari punch untuk hari tu. Cuti umum Sarawak 2026 dan 2027 dikesan automatik, tarikh ikut anak bulan boleh berubah. PDF dibaca dalam browser ni je. Page ni tak ubah apa-apa dalam EcoTimePrint. Semak dulu sebelum claim.</p>
 </div></details>
-<div class="dock"><div id="smsg" role="status"></div><div id="dlmenu" hidden></div><button class="primary" id="stamp" aria-expanded="false" aria-controls="dlmenu">Download PDF ▾</button></div>
+<div class="dock"><div id="smsg" role="status"></div><div id="dlmenu" class="pop" hidden></div><button class="primary" id="stamp" aria-expanded="false" aria-controls="dlmenu">Download PDF ▾</button></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -179,7 +214,7 @@ let emps={"-":[]},cur="-",source="Simpan rekod OVT/ETO kau sepanjang bulan. Huju
 try{const v=JSON.parse(localStorage.getItem("otdata"));if(v&&v.emps[v.cur]){emps=v.emps;cur=v.cur;source=v.source}}catch{}
 for(const k in emps)for(const r of emps[k])if(!r.manualType)r.type=kind(r.date,r.rem);
 try{const s=JSON.parse(localStorage.getItem("otset"));for(const k in s)if($(k))$(k).value=s[k]}catch{}
-function save(){try{localStorage.setItem("otnames",JSON.stringify(names));localStorage.setItem("otdata",JSON.stringify({emps,cur,source}));const s={};document.querySelectorAll(".set input").forEach(e=>s[e.id]=e.value);localStorage.setItem("otset",JSON.stringify(s))}catch{}}
+function save(){if(window.__rs)return;try{localStorage.setItem("otnames",JSON.stringify(names));localStorage.setItem("otdata",JSON.stringify({emps,cur,source}));const s={};document.querySelectorAll(".set input").forEach(e=>s[e.id]=e.value);localStorage.setItem("otset",JSON.stringify(s))}catch{}}
 const m=t=>t?+t.slice(0,2)*60+ +t.slice(3):null;
 const fmt=n=>n<60?n+" min":Math.floor(n/60)+" j "+(n%60)+" min";
 function calc(r){const a=m(r.in),b=m(r.out),W=hours(r.date);let ot=0,eto=0,flags=[];
@@ -211,7 +246,7 @@ function render(){for(const k in emps)for(const r of emps[k])if(!r.manualType)r.
    L.textContent="Catatan untuk hari ni";inp.id="n"+i;inp.maxLength=60;inp.placeholder=(!r.in||!r.out)?"cth: Lupa punch out, balik 5.02pm":"Tulis catatan (pilihan)";inp.value=had?had.note:"";L.append(inp);
    b.type="button";b.textContent="Simpan catatan";st.className="rem";st.setAttribute("role","status");
    b.onclick=async()=>{const v=inp.value.trim();
-    if(!v){if(had)await removeRec(nid);else st.textContent="Tulis catatan tu dulu.";return}
+    if(!v){if(had){if(await askDel("Padam catatan hari ni?",had.note))await removeRec(nid)}else st.textContent="Tulis catatan tu dulu.";return}
     const x={id:nid,kind:"Catatan",date:r.date,note:v};
     if(had){if(col){try{await col.doc(nid).set(x)}catch{st.textContent="Tak dapat simpan. Cuba lagi.";return}}
      recs=recs.map(y=>y.id==nid?x:y);cacheRecs();render()}
@@ -243,13 +278,13 @@ function renderCmpList(){const list=$("cmplist"),inner=$("cmp"),v=$("month").val
  for(const k of ms)sel.add(new Option(mName(k),k,false,on&&k==v));
  sel.onchange=()=>{cmpOpen=!!sel.value;if(sel.value)$("month").value=sel.value;$("smsg").textContent="";render()};
  L.append(sel);list.append(L);if(on){const w=document.createElement("div");w.className="box";inner.style.marginTop=0;w.append(inner);list.append(w)}}
-function renderMonths(){renderDays();renderCmpList();const v=$("month").value,has=new Set(emps[cur].map(r=>r.date.slice(0,7))),set=new Set([...has,...recs.filter(isRec).map(x=>x.date.slice(0,7)),new Date().toLocaleDateString("en-CA").slice(0,7)]);
+function renderMonths(){renderDays();renderCmpList();if(!$("dlmenu").hidden)fillMenu();const v=$("month").value,has=new Set(emps[cur].map(r=>r.date.slice(0,7))),set=new Set([...has,...recs.filter(isRec).map(x=>x.date.slice(0,7)),new Date().toLocaleDateString("en-CA").slice(0,7)]);
  if(v)set.add(v);const sel=$("msel");sel.textContent="";
  for(const k of [...set].sort().reverse())sel.add(new Option(mName(k)+(has.has(k)?"  • ada PDF":""),k,false,k==v));
  const c=$("clear");c.hidden=!has.has(v);c.textContent="Buang data PDF "+(v?mName(v):"");c.dataset.sure=""}
 $("msel").onchange=()=>{$("month").value=$("msel").value;$("smsg").textContent="";$("msg").textContent="";render()};
-$("clear").onclick=()=>{const c=$("clear"),mo=$("month").value;
- if(!c.dataset.sure){c.dataset.sure=1;c.textContent="Pasti buang? Tekan sekali lagi";return}
+$("clear").onclick=async()=>{const mo=$("month").value;
+ if(!await askDel("Buang data PDF "+mName(mo)+"?","Data punch bulan ni dibuang dari page. Rekod OVT/ETO yang kau key in kekal.","Buang"))return;
  emps[cur]=emps[cur].filter(r=>!r.date.startsWith(mo));
  for(const p of pdfs)for(const d in p.pos[cur]||{})if(d.startsWith(mo))delete p.pos[cur][d];
  save();daysOpen=false;render();$("msg").textContent="Data PDF "+mName(mo)+" dah dibuang. Rekod yang kau key in masih ada."};
@@ -259,18 +294,26 @@ const net=n=>(n<0?"−":"")+fmt(Math.abs(n));
 const recMin=x=>{if(x.kind=="Catatan")return 0;const a=m(x.start);let b=m(x.end);if(x.kind=="OVT"&&b<a)b+=1440;
  if(x.kind=="ETO"&&(x.mode||(b-a>=240?"punch":"tempoh"))=="punch"){const W=hours(x.date);return Math.max(0,a-m(W.in))+Math.max(0,m(W.out)-b)}
  return Math.round((b-a)*(x.kind=="OVT"?x.mult:1))};
-function months(){const from=$("s-from").value,set=new Set();
+const opening=()=>recs.find(x=>x.kind=="Baki");
+function months(){const from=$("s-from").value,set=new Set(),op=opening(),asof=op?op.date.slice(0,7):"";
  for(const r of emps[cur])if(r.in||r.out)set.add(r.date.slice(0,7));
  for(const x of recs)if(isRec(x)&&x.kind!="Catatan")set.add(x.date.slice(0,7));
- let c=0;return [...set].filter(k=>!from||k>=from).sort().map(k=>{const d=month_days(k),ot=d.reduce((a,x)=>a+x.ot,0),eto=d.reduce((a,x)=>a+x.eto,0);c+=ot-eto;return{mo:k,ot,eto,cum:c}})}
-function renderHist(){const L=months(),mo=$("month").value,upto=L.filter(x=>x.mo<=mo).pop(),prev=L.filter(x=>x.mo<mo).pop();
- $("tot-cum").textContent=bal(upto?upto.cum:0);$("tot-prev").textContent=(mo?"Baki sampai "+mName(mo):"")+(prev?" · dari bulan sebelum: "+short(prev.cum):"");
+ let c=op?op.min:0;return [...set].filter(k=>!from||k>=from).sort().map(k=>{const d=month_days(k),ot=d.reduce((a,x)=>a+x.ot,0),eto=d.reduce((a,x)=>a+x.eto,0);
+  if(op&&k<=asof)return{mo:k,ot,eto,cum:null};c+=ot-eto;return{mo:k,ot,eto,cum:c}})}
+function cumAt(mo){const op=opening(),asof=op?op.date.slice(0,7):"",x=months().filter(y=>y.mo<=mo&&y.cum!==null).pop();
+ return x?{v:x.cum,old:op&&mo>asof}:op?{v:op.min,old:false,early:mo<asof}:{v:0,old:false}}
+const oldTxt=()=>{const op=opening();return op?short(op.min)+" (setakat "+mName(op.date.slice(0,7))+")":""}
+function renderHist(){const L=months(),mo=$("month").value,cu=cumAt(mo),prev=L.filter(x=>x.mo<mo&&x.cum!==null).pop();
+ $("tot-cum").textContent=bal(cu.v);
+ $("tot-prev").textContent=cu.early?"Baki lama setakat "+mName(opening().date.slice(0,7)):(mo?"Baki sampai "+mName(mo):"")+(prev?" · dari bulan sebelum: "+short(prev.cum):"")+(cu.old?" · termasuk baki lama: "+oldTxt():"");
+ {const op=opening(),sm=$("baki-sum");sm.textContent=op?oldTxt():"Tiada baki lama (tekan untuk isi)";$("b-del").hidden=!op;
+  if(op&&!$("bakibox").open){$("b-sign").value=op.min<0?"-1":"1";$("b-h").value=Math.floor(Math.abs(op.min)/60);$("b-m").value=Math.abs(op.min)%60;$("b-asof").value=op.date.slice(0,7)}}
  const box=$("hist");box.textContent="";
  if(!L.length){box.textContent="Belum ada rekod.";return}
  const w=document.createElement("div");w.className="tw";const t=document.createElement("table");t.className="cmp";w.append(t);
  const add=(cells,tag)=>{const tr=t.insertRow();for(const v of cells){const e=document.createElement(tag);e.textContent=v;tr.append(e)}};
  add(["Bulan","OVT","ETO","Baki bulan","Terkumpul"],"th");
- for(const x of L)add([x.mo.slice(5)+"/"+x.mo.slice(0,4),fmt(x.ot),fmt(x.eto),short(x.ot-x.eto),short(x.cum)],"td");
+ for(const x of L)add([x.mo.slice(5)+"/"+x.mo.slice(0,4),fmt(x.ot),fmt(x.eto),short(x.ot-x.eto),x.cum===null?"dalam baki lama":short(x.cum)],"td");
  box.append(w)}
 function month_days(mo=$("month").value){const map={};
  for(const r of emps[cur])if(r.date.startsWith(mo)){const c=calc(r);map[r.date]={date:r.date,ot:c.ot,eto:c.eto,row:r,notes:[]}}
@@ -307,14 +350,14 @@ function renderRecs(){renderMonths();renderCmp();renderHist();const box=$("recs"
  for(const x of recs.filter(x=>isRec(x)&&x.date.startsWith($("month").value)).sort((a,b)=>(a.date+a.start)<(b.date+b.start)?-1:1)){
   const e=document.createElement("div");e.className="rec";const t=document.createElement("span"),b=document.createElement("button");
   t.textContent=`${x.date.slice(8)}/${x.date.slice(5,7)}  ${x.kind}  `+(x.kind=="Catatan"?x.note:`${x.start}–${x.end}  = ${fmt(recMin(x))}${x.note?" · "+x.note:""}`);
-  b.type="button";b.textContent="Padam";b.onclick=()=>{if(b.textContent=="Padam"){b.textContent="Pasti?";return}if(editId==x.id)endEdit();removeRec(x.id)};
+  b.type="button";b.textContent="Padam";b.onclick=async()=>{if(!await askDel("Padam rekod ni?",t.textContent.replace(/\s+/g," ").trim()))return;if(editId==x.id)endEdit();removeRec(x.id)};
   const ed=document.createElement("button"),g=document.createElement("span");ed.type="button";ed.textContent="Edit";ed.onclick=()=>startEdit(x);g.className="act";g.append(ed,b);e.append(t,g);box.append(e)}}
 function renderExtra(){const dm=d=>d.split("-").reverse().join("/");
  for(const [id,k] of [["wlist","Waktu"],["hlist","Cuti"]]){const box=$(id);box.textContent="";
   for(const x of recs.filter(x=>x.kind==k).sort((a,b)=>a.date<b.date?-1:1)){
    const e=document.createElement("div");e.className="rec";const t=document.createElement("span"),b=document.createElement("button");
    t.textContent=k=="Cuti"?`${dm(x.date)}  ${x.note}`:`${dm(x.date)} hingga ${dm(x.to)}  ${x.in}–${x.out}, OVT lepas ${x.ot}${x.note?" · "+x.note:""}`;
-   b.type="button";b.textContent="Padam";b.onclick=()=>{if(b.textContent=="Padam"){b.textContent="Pasti?";return}removeRec(x.id)};e.append(t,b);box.append(e)}}}
+   b.type="button";b.textContent="Padam";b.onclick=async()=>{if(!await askDel("Padam ni?",t.textContent.replace(/\s+/g," ").trim()))return;removeRec(x.id)};e.append(t,b);box.append(e)}}}
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 $("wform").onsubmit=async e=>{e.preventDefault();
  const x={id:newId(),kind:"Waktu",date:$("w-from").value,to:$("w-to").value,in:$("w-in").value,out:$("w-out").value,ot:$("w-ot").value,note:$("w-note").value.trim()};
@@ -325,14 +368,14 @@ $("hform").onsubmit=async e=>{e.preventDefault();
  const x={id:newId(),kind:"Cuti",date:$("h-date").value,note:$("h-note").value.trim()};
  if(!x.note){$("hmsg").textContent="Tulis nama cuti tu.";return}
  $("hmsg").textContent=await addRec(x)?"Cuti disimpan.":"Tak dapat simpan. Check internet dan cuba lagi."};
-function cacheRecs(){try{localStorage.setItem("otrecs",JSON.stringify(recs));return true}catch{return false}}
+function cacheRecs(){if(window.__rs)return true;try{localStorage.setItem("otrecs",JSON.stringify(recs));return true}catch{return false}}
 function saveFile(data,type,name){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 function remind(){try{let t=+localStorage.getItem("otbk");if(!t){t=Date.now();localStorage.setItem("otbk",t)}$("remind").hidden=!(recs.length&&Date.now()-t>30*864e5)}catch{}}
 $("remind-b").onclick=()=>$("backup").click();setTimeout(remind);
 $("backup").onclick=()=>{try{localStorage.setItem("otbk",Date.now())}catch{}$("remind").hidden=true;const set={};document.querySelectorAll("details .set input[id^='s-']").forEach(e=>set[e.id]=e.value);
  saveFile(JSON.stringify({app:"kira-ot",recs,set,emps,names,from:$("s-from").value},null,1),"application/json","backup-kira-ot-"+new Date().toLocaleDateString("en-CA")+".json");$("bmsg").textContent="Fail backup dah disediakan. Check folder Downloads."};
 const D_=v=>typeof v=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v),T_=v=>typeof v=="string"&&/^\d{2}:\d{2}$/.test(v);
-const valid=x=>x&&typeof x.id=="string"&&D_(x.date)&&(x.note===undefined||typeof x.note=="string")&&(["OVT","ETO"].includes(x.kind)?T_(x.start)&&T_(x.end)&&[1,2].includes(x.mult):x.kind=="Waktu"?D_(x.to)&&T_(x.in)&&T_(x.out)&&T_(x.ot):["Catatan","Cuti"].includes(x.kind)&&!!x.note);
+const valid=x=>x&&typeof x.id=="string"&&D_(x.date)&&(x.note===undefined||typeof x.note=="string")&&(["OVT","ETO"].includes(x.kind)?T_(x.start)&&T_(x.end)&&[1,2].includes(x.mult):x.kind=="Baki"?Number.isInteger(x.min)&&Math.abs(x.min)<=59999&&x.id=="baki-awal":x.kind=="Waktu"?D_(x.to)&&T_(x.in)&&T_(x.out)&&T_(x.ot):["Catatan","Cuti"].includes(x.kind)&&!!x.note);
 $("restore").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  try{const v=JSON.parse(await f.text());if(v.app!="kira-ot"||!Array.isArray(v.recs))throw 0;
   const before=recs.length;for(const x of v.recs)if(valid(x)&&!recs.some(y=>y.id==x.id))recs.push(x);
@@ -376,6 +419,16 @@ $("form").onsubmit=async e=>{e.preventDefault();
  $("r-add").disabled=false};
 const autoMult=()=>{if(!editId&&$("r-date").value)$("r-mult").value=kind($("r-date").value,"")=="ph"?"2":"1"};
 $("r-date").addEventListener("change",autoMult);
+$("bform").onsubmit=async e=>{e.preventDefault();const say=t=>$("bamsg").textContent=t;
+ const h=Math.floor(+$("b-h").value),mi=Math.floor(+$("b-m").value);
+ if(!(h>=0&&h<=999)||!(mi>=0&&mi<=59))return say("Jam 0 hingga 999, minit 0 hingga 59.");
+ if(!$("b-asof").value)return say("Pilih bulan terakhir baki ni dikira.");
+ const x={id:"baki-awal",kind:"Baki",date:$("b-asof").value+"-01",min:+$("b-sign").value*(h*60+mi)};
+ if(col){try{await col.doc(x.id).set(x)}catch{return say("Tak dapat simpan. Check internet dan cuba lagi.")}}
+ const old=recs;recs=[...recs.filter(y=>y.kind!="Baki"),x];if(!cacheRecs()&&!col){recs=old;return say("Tak dapat simpan. Browser ni block storage.")}
+ say("Baki lama disimpan.");$("bakibox").open=false;render()};
+$("b-del").onclick=async()=>{if(!await askDel("Buang baki lama?",oldTxt()+". Baki akan dikira semula tanpa baki ni.","Buang"))return;
+ await removeRec("baki-awal");$("b-h").value=0;$("b-m").value=0;$("b-asof").value="";$("bamsg").textContent="";$("bakibox").open=false;render()};
 $("r-cancel").onclick=()=>{endEdit();$("rmsg").textContent=""};
 const today=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function quick(k){endEdit();$("rmsg").textContent="";$("r-kind").value=k;$("r-kind").onchange();const d=today(),W=hours(d);$("r-date").value=d;$("r-mode").value="punch";
@@ -399,17 +452,63 @@ async function buildPdf(){const {PDFDocument,StandardFonts,rgb}=PDFLib,src=pdfFo
  let O=0,E=0;for(const d of days){O+=d.ot;E+=d.eto;if(d.ot||d.eto||d.notes.length)line(`${d.date}   OVT ${d.ot} min   ETO ${d.eto} min   ${d.notes.join("; ")}`);
   if(d.row&&d.row.edited)line(`      Masa dipinda dalam webpage. Asal: ${d.row.orig}`,8)}
  y-=6;line(`Jumlah OVT: ${O} min (${fmt(O)})`,11);line(`Jumlah ETO: ${E} min (${fmt(E)})`,11);line(`Baki bulan ini: ${O-E} min (${net(O-E)})`,11);
- const cu=months().filter(x=>x.mo<=$("month").value).pop();if(cu)line(`Baki terkumpul: ${cu.cum} min (${cu.cum<0?"-":""}${fmt(Math.abs(cu.cum))})`,11);
+ const cu=cumAt($("month").value);line(`Baki terkumpul: ${cu.v} min (${cu.v<0?"-":""}${fmt(Math.abs(cu.v))})`,11);
+ if(cu.old)line(`Termasuk baki lama: ${oldTxt().replace(/[^\x20-\x7e]/g,"")}`,9);
  return doc.save()}
+Object.defineProperty($("bakibox"),"open",{get:()=>!$("bscrim").hidden,set:v=>{$("bscrim").hidden=!v;$("baki-sum").setAttribute("aria-expanded",String(!!v));if(v)setTimeout(()=>$("b-sign").focus())}});
+$("baki-sum").onclick=()=>{$("bakibox").open=true};$("b-close").onclick=()=>{$("bakibox").open=false};
+$("bscrim").addEventListener("click",e=>{if(e.target==$("bscrim"))$("bakibox").open=false});
+function askReset(){return new Promise(res=>{
+ const prev=document.activeElement,mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},hasBk=!!$("backup");
+ const sc=mk("div","scrim"),d=mk("div","dlg pop"),h=mk("b"),p=mk("p"),bm=mk("p"),lb=mk("label","chk"),cb=mk("input"),tx=mk("span"),row=mk("div","dlg-row"),c=mk("button"),o=mk("button","danger"),bk=mk("button");
+ d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","rs-t");
+ h.id="rs-t";h.textContent="Reset semua data?";p.textContent=hasBk?"Semua rekod, data PDF, baki lama dan setting dalam browser ni akan dipadam dan tak boleh dikembalikan. Backup dulu kalau kau nak simpan.":"Semua rekod, data PDF, baki lama dan setting kau akan dipadam dan tak boleh dikembalikan.";
+ cb.type="checkbox";cb.id="rs-chk";tx.textContent="Aku faham semua data akan hilang";lb.append(cb,tx);
+ c.type=o.type=bk.type="button";c.id="dlg-cancel";c.textContent="Batal";o.id="dlg-ok";o.textContent="Reset semua";o.disabled=true;bk.id="rs-bk";bk.textContent="Backup dulu";
+ cb.onchange=()=>{o.disabled=!cb.checked};
+ const key=e=>{if(e.key=="Escape"){e.stopPropagation();done(false)}else if(e.key=="Tab"){const f=[...d.querySelectorAll("button,input")].filter(x=>!x.disabled),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}};
+ const done=v=>{document.removeEventListener("keydown",key,true);sc.remove();try{prev&&prev.focus()}catch{}res(v)};
+ bk.onclick=()=>{$("backup").click();bm.textContent="Fail backup dah disediakan. Check folder Downloads.";bk.textContent="Backup lagi"};
+ c.onclick=()=>done(false);o.onclick=()=>{if(cb.checked)done(true)};sc.onclick=e=>{if(e.target==sc)done(false)};
+ document.addEventListener("keydown",key,true);row.append(c,o);d.append(h,p);if(hasBk)d.append(bk,bm);d.append(lb,row);sc.append(d);document.body.append(sc);c.focus()})}
+$("reset-all").onclick=async()=>{if(!await askReset())return;const m=$("rsmsg");m.textContent="Tengah padam...";
+ if(col){let bad=0;for(const r of [...recs]){try{await col.doc(r.id).delete()}catch{bad++}}
+  if(bad){m.textContent="Ada rekod tak dapat dipadam. Check internet dan cuba lagi.";return}}
+ window.__rs=true;try{["otrecs","otdata","otnames","otset","otfrom","otbk"].forEach(k=>localStorage.removeItem(k))}catch{}
+ try{if($("restore"))localStorage.setItem("otafterreset","1")}catch{}
+ m.textContent="Siap. Semua data dah dipadam.";setTimeout(()=>location.reload(),300)};
+function askRestore(){const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},
+ sc=mk("div","scrim"),d=mk("div","dlg pop"),h=mk("b"),p=mk("p"),row=mk("div","dlg-row"),c=mk("button"),o=mk("button","danger");
+ d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","rr-t");
+ h.id="rr-t";h.textContent="Restore dari backup?";p.textContent="Data dah direset. Kalau kau ada fail backup, pilih fail tu sekarang untuk masukkan balik rekod kau.";
+ c.type=o.type="button";c.id="rr-no";c.textContent="Tak payah";o.id="rr-yes";o.textContent="Pilih fail backup";o.className="primary";o.style.borderRadius="999px";
+ const key=e=>{if(e.key=="Escape"){e.stopPropagation();done()}else if(e.key=="Tab"){e.preventDefault();(document.activeElement==c?o:c).focus()}};
+ const done=()=>{document.removeEventListener("keydown",key,true);sc.remove()};
+ c.onclick=done;sc.onclick=e=>{if(e.target==sc)done()};o.onclick=()=>{done();$("restore").click()};
+ document.addEventListener("keydown",key,true);row.append(c,o);d.append(h,p,row);sc.append(d);document.body.append(sc);o.focus()}
+try{if($("restore")&&localStorage.getItem("otafterreset")){localStorage.removeItem("otafterreset");setTimeout(askRestore,400)}}catch{}
+function askDel(title,text,ok="Padam"){return new Promise(res=>{
+ const prev=document.activeElement,sc=document.createElement("div"),d=document.createElement("div"),h=document.createElement("b"),p=document.createElement("p"),row=document.createElement("div"),c=document.createElement("button"),o=document.createElement("button");
+ sc.className="scrim";d.className="dlg pop";d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","dlg-t");
+ h.id="dlg-t";h.textContent=title;p.textContent=text;row.className="dlg-row";
+ c.type=o.type="button";c.id="dlg-cancel";c.textContent="Batal";o.id="dlg-ok";o.className="danger";o.textContent=ok;
+ const key=e=>{if(e.key=="Escape"){e.stopPropagation();done(false)}else if(e.key=="Tab"){e.preventDefault();(document.activeElement==c?o:c).focus()}};
+ const done=v=>{document.removeEventListener("keydown",key,true);sc.remove();try{prev&&prev.focus()}catch{}res(v)};
+ c.onclick=()=>done(false);o.onclick=()=>done(true);sc.onclick=e=>{if(e.target==sc)done(false)};
+ document.addEventListener("keydown",key,true);row.append(c,o);d.append(h,p,row);sc.append(d);document.body.append(sc);c.focus()})}
+document.addEventListener("click",e=>{if(e.target.closest(".scrim"))return;if($("bakibox").open&&!$("bakibox").contains(e.target))$("bakibox").open=false;
+ if(!$("dlmenu").hidden&&!e.target.closest(".dock"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){$("bakibox").open=false;if(!$("dlmenu").hidden)closeMenu()}});
+function fillMenu(){const box=$("dlmenu"),ms=[...new Set(emps[cur].map(r=>r.date.slice(0,7)))].sort().reverse();
+ box.textContent="";const h=document.createElement("b");h.textContent="Nak download PDF bulan mana?";box.append(h);
+ for(const k of ms){const b=document.createElement("button"),ok=!!pdfFor(k);b.type="button";b.dataset.mo=k;b.disabled=!ok;b.textContent=mName(k)+(ok?"":" (upload semula PDF dulu)");
+  b.onclick=()=>{closeMenu();$("month").value=k;render();downloadMonth()};box.append(b)}}
 function closeMenu(){$("dlmenu").hidden=true;$("stamp").textContent="Download PDF ▾";$("stamp").setAttribute("aria-expanded","false")}
 $("stamp").onclick=()=>{const box=$("dlmenu");$("smsg").textContent="";
  if(!box.hidden)return closeMenu();
  const ms=[...new Set(emps[cur].map(r=>r.date.slice(0,7)))].sort().reverse();
  if(!ms.length){$("smsg").textContent="Upload PDF attendance dulu, lepas tu baru boleh download.";return}
- box.textContent="";const h=document.createElement("b");h.textContent="Nak download PDF bulan mana?";box.append(h);
- for(const k of ms){const b=document.createElement("button"),ok=!!pdfFor(k);b.type="button";b.dataset.mo=k;b.disabled=!ok;b.textContent=mName(k)+(ok?"":" (upload semula PDF dulu)");
-  b.onclick=()=>{closeMenu();$("month").value=k;render();downloadMonth()};box.append(b)}
- box.hidden=false;$("stamp").textContent="Batal";$("stamp").setAttribute("aria-expanded","true")};
+ fillMenu();box.hidden=false;$("stamp").textContent="Batal";$("stamp").setAttribute("aria-expanded","true")};
 $("fresh").onclick=()=>{daysOpen=false;cmpOpen=false;endEdit();closeMenu();
  document.querySelectorAll("details").forEach(d=>d.open=false);
  $("form").reset();$("r-kind").onchange();$("r-date").value=today();$("month").value=today().slice(0,7);
